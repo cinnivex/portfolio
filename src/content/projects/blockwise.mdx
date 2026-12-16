@@ -1,0 +1,28 @@
+## The problem
+
+I focus better when I log where my time goes, for work and for school. But most trackers make starting a timer a chore: open a tab, find the project, click start. Every bit of friction is a reason to skip it, and then the log is useless.
+
+## The workflow
+
+1. **Plan in a PRD.** I wrote a product requirements doc with Claude: the features, seven milestones, and a design direction ("calm focus").
+2. **Build milestone by milestone with Claude Code:** accounts, color-coded categories, a stopwatch and countdown, a time log, and a day timeline.
+3. **Ship continuously.** Every push to GitHub deploys to Vercel, so I could test on my phone and laptop as I went.
+4. **Remove the friction.** I added a native Mac menu bar app, so a timer is one keyboard shortcut away (⌃⌥B) without opening a browser.
+5. **Test with real people.** Classmates used it, and I fixed what tripped them up.
+
+## Technical highlights
+
+- **Next.js 16 and TypeScript**, hosted on Vercel, with Supabase for the database and logins.
+- **Row-level security in Postgres**, so each user can only ever read their own time entries, enforced by the database itself.
+- **One set of timer rules for both apps.** The web app and the Mac app call the same API, so a timer started on one shows up on the other.
+- **A native Swift menu bar app**, built from the command line and packaged for both Apple Silicon and Intel Macs.
+- **An accessible color palette:** 12 earthy category colors, each checked for contrast.
+
+## What it's worth
+
+Starting a timer takes one shortcut from anywhere on my Mac, so I actually do it. At the end of the day, a timeline of colored blocks shows where my focus went.
+
+## What I'd do next
+
+- Weekly summaries that show trends by category.
+- An AI recap: "You spent 40% of this week in meetings. Here's what to protect next week."

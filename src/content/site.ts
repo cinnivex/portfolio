@@ -1,0 +1,33 @@
+// Site-wide copy and links. Fill in the TODOs before publishing.
+export const site = {
+  name: "Ben Hancock",
+  role: "MBA candidate · Marketing",
+  // Hero headline: the reveal animation splits this on spaces.
+  headline: "I build AI tools that marketers actually use.",
+  intro:
+    "I'm an MBA student who got hooked on making AI do real work. When my company outgrew its tools, I used Claude to build our own: an ID badge generator, a company-wide org chart, and a time tracker I use every day. Here's what I've built.",
+  headshot: "/images/headshot.webp",
+  resume: "", // optional: put a PDF at public/resume.pdf and set "/resume.pdf" to show the button
+  linkedin: "https://www.linkedin.com/in/benehancock/",
+  email: "benhancock.bh@gmail.com",
+  url: "https://example.com", // TODO: final domain, used for link previews
+};
+
+export const howIWork = [
+  {
+    title: "Start with the problem, not the tool",
+    body: "Every build starts with who's stuck and how much time it costs them. If I can't say that in a sentence, I don't build it yet.",
+  },
+  {
+    title: "Pick the right mode of AI",
+    body: "Sometimes AI is a thinking partner, sometimes it's an agent doing the work. I choose on purpose, using the AI Engagement Model from class.",
+  },
+  {
+    title: "Keep a human in the loop",
+    body: "AI drafts, extracts, and sorts. A person reviews anything that goes to a customer or into a system of record.",
+  },
+  {
+    title: "Make it reusable",
+    body: "Prompts become skills, one-off scripts become workflows, and the next person on the team can run them without me.",
+  },
+];

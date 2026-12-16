@@ -1,0 +1,32 @@
+## The problem
+
+We were growing fast, adding people and sites, and our HR system's org chart was bare-bones. New hires didn't know who handled what. People at one site couldn't put a face to a name at another. Questions went to whoever people happened to know, not the person who actually owned the answer.
+
+## The workflow
+
+1. **Export from HR.** The app imports the employee spreadsheet from our HR system, so the chart is never maintained by hand.
+2. **Build the chart.** Reporting lines become an interactive tree that you can zoom, drag, and expand.
+3. **Find people.** Search by name, title, or department, or browse by location or by manager.
+4. **Focus on one person.** Each profile shows their photo, role, management chain, direct reports, and ID badge.
+5. **Keep it current.** Admins can fix a title or a reporting line in place and watch the chart rearrange, with every change logged.
+
+## Technical highlights
+
+- **Built with Claude Code:** React and the d3-org-chart library on the front end, and Express and PostgreSQL behind it in the production version.
+- **Handles HR export changes.** Employee records are stored as flexible JSON in PostgreSQL. When the HR system changes its export columns, only the import step needs updating.
+- **Blocks impossible org charts.** If an edit would make someone their own manager's manager, it's rejected before it breaks the chart.
+- **Roles and an audit trail.** Admins and regular users see different tools, and every data change is logged with who made it.
+- **A public demo that can't leak anything.** The live demo swaps the server for an in-browser mock with 72 fictional people. Because it uses the same interface as the real server, no screen had to be rewritten for the demo.
+
+## What it's worth
+
+<Todo>I wrote this from your description. Confirm it, and add a real number if you have one (badges made, hours saved, sites using it).</Todo>
+
+People stopped asking "who do I talk to about this?" in group chats. The chart answers it, with a face and a title. It also made onboarding easier, since a new hire can learn the company's structure in their first hour.
+
+> The live demo uses fictional people and companies. The production version runs behind company login.
+
+## What I'd do next
+
+- Connect directly to the HR system's API so the chart updates nightly.
+- Add an "ask who owns this" search that matches a task to the right person.

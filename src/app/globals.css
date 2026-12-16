@@ -1,26 +1,117 @@
 @import "tailwindcss";
 
+/* Design tokens: clean editorial, neutral + one burnt-orange accent */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #fafaf7;
+  --ink: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #e5e3de;
+  --accent: #b54a17; /* 5:1 on --paper, safe for link text */
+  --accent-soft: #f4e6dc;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Mono tag used for tools, dates, project numbers */
+.tag {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Long-form case study prose */
+.prose-case {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.prose-case h2 {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 3.5rem 0 1rem;
+}
+.prose-case h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 2rem 0 0.5rem;
+}
+.prose-case p {
+  margin: 0 0 1.25rem;
+}
+.prose-case ul,
+.prose-case ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.4rem;
+}
+.prose-case ul {
+  list-style: disc;
+}
+.prose-case ol {
+  list-style: decimal;
+}
+.prose-case li {
+  margin: 0.35rem 0;
+}
+.prose-case li::marker {
+  color: var(--accent);
+}
+.prose-case a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-case strong {
+  font-weight: 600;
+}
+.prose-case blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.25rem;
+  color: var(--muted);
+  font-style: italic;
+  margin: 1.5rem 0;
+}
+.prose-case code {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.85em;
+  background: var(--accent-soft);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
 }

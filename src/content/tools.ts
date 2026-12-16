@@ -1,0 +1,8 @@
+// Groups for the Tools & skills page. Any tool not listed lands in "Other".
+export const toolGroups: { name: string; tools: string[] }[] = [
+  { name: "AI", tools: ["Claude", "Claude Code", "Claude API", "Claude Skills"] },
+  { name: "Design", tools: ["Canva"] },
+  { name: "Build", tools: ["Next.js", "React", "d3-org-chart", "Swift", "Python", "Flask", "PyMuPDF", "Express"] },
+  { name: "Data", tools: ["PostgreSQL", "Supabase"] },
+  { name: "Hosting", tools: ["Vercel", "Netlify", "Render"] },
+];

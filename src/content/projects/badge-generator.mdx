@@ -1,0 +1,42 @@
+## The problem
+
+Our badges do three jobs at once: they get people through security, they clock them in and out, and they track time against jobs. Every badge needs the right location logo, a clean photo, and a barcode that scans to the right employee ID.
+
+The badge makers we tried couldn't match our design, and making badges one at a time for every new hire across several locations wasn't going to scale.
+
+## The workflow
+
+1. **Design in Canva.** I designed the badge template once, with a version for each location.
+2. **Build the tool with Claude.** I described what HR needed, and Claude and I built a small web app around the template, testing it against real badges until the output matched the design.
+3. **Generate.** HR types a name and ID and drops in a photo, then watches a live preview update as they type.
+4. **Batch.** For a group of new hires, HR uploads a CSV and a folder of photos and gets back a ZIP of print-ready PDFs.
+
+## What it does
+
+- **Swaps the location logo** by choosing a company, so one tool covers every site.
+- **Replaces photo backgrounds** right in the browser, so badge photos look consistent no matter where they were taken.
+- **Makes the barcode from the employee ID**, so what's printed is always what scans at the time clock.
+- **Changes the border color with years of service**, with special patterns at 20 and 30 years.
+- **Matches photos automatically** in batch mode, by employee number or name.
+
+## Technical highlights
+
+- **Your design stays the source of truth.** The Canva design is exported as SVG, and the app fills in the employee's details on top. A design change means replacing a file, not rewriting code.
+- **Barcodes are Code 128 and built straight from the ID.** No one types the barcode, so a badge can't scan as the wrong person. IDs are cleaned up first (for example, adding the `EMP` prefix), so `1112` and `EMP1112` give the same badge.
+- **Names always fit.** The app measures each name and shrinks the font until it fits the space.
+- **Photos come out right side up.** It reads the rotation info phone photos carry, so sideways photos are fixed without anyone noticing.
+- **Background removal runs in the browser**, using Google's MediaPipe model, so photos don't have to be sent to a paid service.
+- **Batch jobs run in memory.** The server keeps nothing, which makes it free to host and leaves no employee data behind.
+- **Python stack:** Flask for the web app, PyMuPDF and Pillow for rendering the PDF, and python-barcode for the barcodes. It's hosted on Render.
+
+## What it's worth
+
+<Todo>I wrote this from your description. Confirm it, and add a real number if you have one (badges made, hours saved, sites using it).</Todo>
+
+Badge requests used to mean hand-editing a design file for each person. Now anyone in HR can make a badge in about a minute, or a whole start date's worth of badges in one upload, and every barcode is guaranteed to match.
+
+> The live demo uses fictional companies (Northwind, Meridian, and others) so it can be shared publicly.
+
+## What I'd do next
+
+- Pull new hires straight from the HR system, so badges are ready before day one.
