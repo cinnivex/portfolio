@@ -10,7 +10,7 @@ export const site = {
   resume: "", // optional: put a PDF at public/resume.pdf and set "/resume.pdf" to show the button
   linkedin: "https://www.linkedin.com/in/benehancock/",
   email: "benhancock.bh@gmail.com",
-  url: "https://example.com", // TODO: final domain, used for link previews
+  url: "https://portfolio-six-mu-xv31cgdohe.vercel.app", // update if you add a custom domain
 };
 
 export const howIWork = [
