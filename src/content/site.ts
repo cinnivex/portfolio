@@ -1,7 +1,7 @@
 // Site-wide copy and links. Fill in the TODOs before publishing.
 export const site = {
   name: "Ben Hancock",
-  role: "MBA candidate · Marketing",
+  role: "MBA candidate · AI & technology",
   // Hero headline: the reveal animation splits this on spaces.
   headline: "I use AI to build the tools my team actually needs.",
   intro:
