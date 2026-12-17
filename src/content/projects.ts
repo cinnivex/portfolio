@@ -88,6 +88,18 @@ export const projects: Project[] = [
     thumbnail: "/projects/class-recordings/cover.png",
     featured: true,
   },
+  {
+    slug: "tasksbar",
+    title: "TasksBar: Google Tasks in the Mac menu bar",
+    summary: "A native Mac app that opens my to-do list with one shortcut, from anywhere.",
+    problem:
+      "Google Tasks has no Mac app. Adding a task meant finding a browser tab and losing my place, so things never made it onto the list.",
+    result: "Capturing a task takes a couple of seconds, without leaving the app I'm in",
+    categories: ["Apps"],
+    tools: ["Claude Code", "Swift", "SwiftUI", "Google Tasks API"],
+    thumbnail: "/projects/tasksbar/cover.png",
+    featured: true,
+  },
 ];
 
 export const featured = projects.filter((p) => p.featured);

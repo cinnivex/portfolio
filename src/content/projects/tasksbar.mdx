@@ -1,0 +1,32 @@
+## The problem
+
+Google Tasks is where my to-do list lives, but on a Mac there's no app for it. Adding or checking off a task meant finding a browser tab, waiting for the page, and losing my place in whatever I was doing. Small friction like that is exactly why tasks never make it onto the list.
+
+## The workflow
+
+1. **Pick the right approach.** With Claude Code, I weighed wrapping the Google Tasks website in an app against building a native app that talks to Google's API directly. I went native, so it would feel like part of macOS.
+2. **Build it in small, testable pieces:** sign-in, reading and writing tasks, the menu bar popover, then the extras.
+3. **Use it daily and keep refining.** Every annoyance I hit became the next change: due times, drag to reorder, subtasks, a focus timer.
+
+## What it does
+
+- **Opens from anywhere** with Caps Lock + T. Type a task, press Enter, press Esc, and you're back where you were.
+- **Understands dates as you type.** "Call dentist tomorrow at 3pm" sets the due date and time, with a chip showing what it picked up.
+- **Handles the full list:** subtasks, drag to reorder, multiple lists (swipe between them), and undo on completed tasks.
+- **Has a built-in focus timer** that counts down right in the menu bar.
+
+<Figure narrow src="/projects/tasksbar/compose-light.png" alt="TasksBar adding a subtask, with chips showing a detected due date of Tomorrow and the parent task" caption="Typing a subtask: TasksBar spots the date and shows it as a chip before saving." />
+
+## Technical highlights
+
+- **Native Swift (AppKit and SwiftUI)**, calling the Google Tasks API directly. Sign-in uses OAuth with PKCE, and the login token is stored in the Mac's Keychain.
+- **A shortcut macOS doesn't normally allow.** Caps Lock isn't a real modifier key, so Caps Lock + T is built on a low-level keyboard listener. A tap of Caps Lock still works normally.
+- **Working around the API.** Google's API throws away the time on a due date, so TasksBar saves times in the task's notes and shows them as real times in the app.
+- **A timer that keeps accurate time** while the app is closed, because it counts down to a deadline instead of counting ticks.
+- **Built without Xcode.** My Mac only has Apple's command-line tools, which can't compile a standard SwiftUI feature (`@State`). Claude Code tracked down why and rewrote those parts to work without it. The build script and a set of automated self-checks run from the terminal.
+
+<Figure narrow src="/projects/tasksbar/timer-dark.png" alt="TasksBar in dark mode with the focus timer running at the bottom of the task list" caption="Dark mode, with the focus timer at the bottom of the list." />
+
+## What it's worth
+
+Capturing a task now takes a couple of seconds, from inside whatever app I'm in. Because it's that fast, things actually make it onto my list instead of getting lost.

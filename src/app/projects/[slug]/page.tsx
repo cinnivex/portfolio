@@ -6,6 +6,7 @@ import { HeadlineReveal } from "@/components/HeadlineReveal";
 import { Reveal } from "@/components/Reveal";
 import { Thumb } from "@/components/Thumb";
 import { VideoEmbed } from "@/components/VideoEmbed";
+import { DemoLinks } from "@/components/DemoLinks";
 
 // Every real project is prerendered by generateStaticParams; only unknown slugs
 // (which 404) render at request time, so a blocking navigation is fine here.
@@ -45,6 +46,7 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
         />
         <Reveal delay={0.4} y={12}>
           <p className="mt-6 max-w-2xl text-xl leading-relaxed text-ink/75">{project.summary}</p>
+          <DemoLinks links={project.links} className="mt-8" />
         </Reveal>
 
         {/* Quick facts: the four things the interview asks about */}
@@ -78,20 +80,9 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
 
       <div className="prose-case mx-auto mt-8 max-w-[680px] px-5 sm:px-0">
         <Body />
-        {project.links && project.links.length > 0 && (
-          <>
-            <h2>Links</h2>
-            <ul>
-              {project.links.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} target="_blank" rel="noopener noreferrer">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
+      </div>
+      <div className="mx-auto mt-10 max-w-[680px] px-5 sm:px-0">
+        <DemoLinks links={project.links} />
       </div>
 
       {next.slug !== project.slug && (

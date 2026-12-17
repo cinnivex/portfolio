@@ -4,6 +4,7 @@ import { Reveal } from "./Reveal";
 import { ParallaxMedia } from "./ParallaxMedia";
 import { Thumb } from "./Thumb";
 import { ToolTags } from "./ToolTags";
+import { DemoLinks } from "./DemoLinks";
 
 // One wide row on the home page: image on one side, problem -> result on the other.
 export function ProjectRow({ project, index }: { project: Project; index: number }) {
@@ -36,9 +37,10 @@ export function ProjectRow({ project, index }: { project: Project; index: number
         <p className="mt-4 text-lg leading-relaxed text-ink/80">{project.problem}</p>
         <p className="mt-5 border-l-2 border-accent pl-4 text-lg font-medium">{project.result}</p>
         <ToolTags tools={project.tools} className="mt-6" />
+        <DemoLinks links={project.links?.slice(0, 1)} className="mt-7" />
         <Link
           href={`/projects/${project.slug}`}
-          className="tag mt-7 inline-block text-ink underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent"
+          className="tag mt-6 inline-block text-ink underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent"
         >
           Read the case study →
         </Link>
