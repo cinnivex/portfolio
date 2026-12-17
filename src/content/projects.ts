@@ -82,9 +82,9 @@ export const projects: Project[] = [
     summary: "An AI agent files every lecture into searchable notebooks, with no manual steps.",
     problem:
       "Hours of lectures and case discussions every week, and almost none of it was findable by finals. My recordings sat unplayed and my notes had gaps.",
-    result: "Every lecture is searchable in NotebookLM and Obsidian within hours of class",
+    result: "Every lecture is searchable in Gemini Notebook and Obsidian within hours of class",
     categories: ["Automation", "Agents & Skills"],
-    tools: ["Instinct", "Google Recorder", "NotebookLM", "Canvas", "Obsidian", "Dropbox"],
+    tools: ["Instinct", "Google Recorder", "Gemini Notebook", "Canvas", "Obsidian", "Dropbox"],
     thumbnail: "/projects/class-recordings/cover.png",
     featured: true,
   },

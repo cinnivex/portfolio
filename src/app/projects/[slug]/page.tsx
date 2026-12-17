@@ -70,7 +70,7 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
         {project.video ? (
           <VideoEmbed video={project.video} title={project.title} />
         ) : (
-          <div className="relative aspect-[16/8] overflow-hidden rounded-lg ring-1 ring-rule">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-lg ring-1 ring-rule">
             <Thumb project={project} index={index} priority />
           </div>
         )}

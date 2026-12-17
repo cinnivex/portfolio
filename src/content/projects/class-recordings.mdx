@@ -4,18 +4,20 @@ MBA classes produce hours of spoken content every week: lectures, case discussio
 
 ## The workflow
 
-Every class day, an AI agent (Instinct) runs the whole pipeline on a schedule. I don't do any of it by hand.
+Every class day, Instinct runs the whole pipeline on a schedule. Instinct is a personal AI agent, built by Spear Street Technology, that works through apps and websites on my behalf. I don't do any of it by hand.
 
 1. **Check for new recordings.** It looks through my Google Recorder library for anything new since the last run.
 2. **Figure out which course it belongs to.** Each recording is matched to the right class.
 3. **Pull the transcript.** It grabs the full transcript with timestamps.
-4. **File it in two places.** The transcript goes into that course's NotebookLM notebook, where Google's AI can answer questions across every lecture of the semester. It also lands in my Obsidian notes as Markdown, synced through Dropbox.
+4. **File it in two places.** The transcript goes into that course's Gemini Notebook, where Google's AI can answer questions across every lecture of the semester. It also lands in my Obsidian notes as Markdown, synced through Dropbox.
 5. **Add the week's materials.** On Thursdays, it also pulls that week's slides and readings from Canvas into the same notebooks.
+
+<Figure src="/projects/class-recordings/obsidian.webp" alt="Obsidian showing a Talent Management course folder: lecture slides and dated class recording transcripts, all named the same way" caption="One course's folder in Obsidian: slides and dated lecture transcripts, filed and named automatically." />
 6. **Tell me only when it matters.** I get a ping when something new lands, and nothing otherwise.
 
 ## Technical highlights
 
-- **An agent instead of a script.** Instinct runs on a schedule and works across five apps that were never built to talk to each other: Google Recorder, NotebookLM, Canvas, Obsidian, and Dropbox.
+- **An agent instead of a script.** Instinct can work through apps and websites the way a person would, not only through APIs. That's what lets one scheduled job span five apps that were never built to talk to each other: Google Recorder, Gemini Notebook, Canvas, Obsidian, and Dropbox.
 - **No duplicates.** Before uploading, it checks what's already in each notebook, so a rerun never files the same lecture twice.
 - **Consistent names.** Every file follows the same naming pattern, so a semester of lectures stays sorted and easy to scan.
 - **It checks its own work.** After each upload, it confirms the file actually arrived before reporting success.
@@ -23,6 +25,8 @@ Every class day, an AI agent (Instinct) runs the whole pipeline on a schedule. I
 
 ## What it's worth
 
-Every lecture becomes searchable within hours of class. Instead of re-listening to a recording, I ask NotebookLM something like "what did the professor say about conjoint analysis?" and get an answer that cites the lecture it came from.
+Every lecture becomes searchable within hours of class. Instead of re-listening to a recording, I ask the course's notebook something like "what did the professor say about the four pillars of onboarding?" and get an answer that cites the lectures and slides it came from.
+
+<Figure src="/projects/class-recordings/gemini-notebook.webp" alt="Gemini Notebook for MBA 625 Talent Management, with a semester of lecture transcripts as sources and a cited answer about the four pillars of onboarding" caption="A semester of Talent Management lectures in one notebook, answering a study question with citations." />
 
 It turned recordings I never played back into a study system I actually use, and it keeps running whether I think about it or not.
