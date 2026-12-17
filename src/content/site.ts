@@ -3,7 +3,7 @@ export const site = {
   name: "Ben Hancock",
   role: "MBA candidate · AI & technology",
   // Hero headline: the reveal animation splits this on spaces.
-  headline: "I use AI to build the tools my team actually needs.",
+  headline: "I use AI to build the tools I wish existed, for my team and for myself.",
   intro:
     "I'm an MBA student who got hooked on making AI do real work. When my company outgrew its tools, I used Claude to build our own: an ID badge generator and a company-wide org chart. I build for myself too: an agent that turns every lecture into searchable notes, and Mac apps that keep my time, my to-do list, and my texts one shortcut away. Here's what I've built.",
   headshot: "/images/headshot.webp",

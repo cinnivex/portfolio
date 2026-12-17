@@ -54,7 +54,7 @@ export const projects: Project[] = [
     problem:
       "We were growing fast across multiple sites, and our HR system's org chart was bare-bones. People couldn't tell who did what or who to ask.",
     result: "Everyone can see each person's role, manager, team, and face in one place",
-    categories: ["Apps", "Analytics"],
+    categories: ["Apps"],
     tools: ["Claude Code", "React", "d3-org-chart", "Express", "PostgreSQL", "Netlify"],
     thumbnail: "/projects/org-chart/cover.png",
     links: [{ label: "Explore the live demo (fictional data)", href: "https://regal-elf-89cf7c.netlify.app/?emp=1012" }],
