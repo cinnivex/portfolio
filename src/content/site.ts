@@ -5,7 +5,7 @@ export const site = {
   // Hero headline: the reveal animation splits this on spaces.
   headline: "I use AI to build the tools my team actually needs.",
   intro:
-    "I'm an MBA student who got hooked on making AI do real work. When my company outgrew its tools, I used Claude to build our own: an ID badge generator and a company-wide org chart. I build for myself too: an agent that turns every lecture into searchable notes, and two Mac apps that keep my time and my to-do list one shortcut away. Here's what I've built.",
+    "I'm an MBA student who got hooked on making AI do real work. When my company outgrew its tools, I used Claude to build our own: an ID badge generator and a company-wide org chart. I build for myself too: an agent that turns every lecture into searchable notes, and Mac apps that keep my time, my to-do list, and my texts one shortcut away. Here's what I've built.",
   headshot: "/images/headshot.webp",
   resume: "", // optional: put a PDF at public/resume.pdf and set "/resume.pdf" to show the button
   linkedin: "https://www.linkedin.com/in/benehancock/",

@@ -1,0 +1,30 @@
+## The problem
+
+I text from an Android phone, and on a Mac the only option is Google Messages in a browser tab. Tabs get closed, notifications are bare, and replying means hunting for the right window. Texts and verification codes slipped through the cracks.
+
+## The workflow
+
+1. **List the features I wanted:** notification replies, one-tap verification codes, a Dock badge, custom sounds, and a menu bar shortcut.
+2. **Build the native shell with Claude Code.** Relay wraps Google Messages in a real Mac app, with a small script that connects Google's web page to macOS features like notifications, the Dock, and the menu bar.
+3. **Test safely.** I built a mock copy of the Messages page so replies, reactions, and codes could be tested offline, without ever touching my real conversations.
+4. **Use it daily and fix what broke.** Every bug from real use (a reply that didn't send, a badge that wouldn't clear) became a diagnose-and-fix session with Claude Code.
+
+## What it does
+
+- **Reply, react, or mark as read** straight from a notification.
+- **Copies verification codes** with one button (or automatically), and can clear them from the clipboard after a minute.
+- **Shows unread counts** on the Dock icon and in the menu bar.
+- **Quick replies from the menu bar:** recent conversations in a small panel, without opening the main window.
+- **Custom notification sounds**, a choice of download folder, and window options.
+
+## Technical highlights
+
+- **Replies that can't go to the wrong person.** Relay only sends after confirming the right conversation is open, and it won't touch a conversation with an unsent draft. If it can't send safely, your reply goes to the clipboard instead.
+- **Debugging Google's page from the outside.** Google's send button ignored clicks made by code, so Relay falls back to a real mouse click at the button's position, checking the text before each step so a message is never sent twice.
+- **Finding root causes in system logs.** Some notification replies vanished. Reading the macOS notification logs showed the page was closing notifications while I was typing a reply, so Relay stopped mirroring that.
+- **Private by design.** Relay never logs message text. Diagnostics only record the page's structure (how many buttons, boxes, and conversations it found).
+- **Stays connected.** It reloads after the Mac wakes or the network comes back, and keeps read status in sync with the phone, without disturbing a conversation I'm in the middle of.
+
+## What it's worth
+
+Texts now behave like they would from a native Messages app: I can answer from a notification, copy a login code in one click, and never wonder whether I missed something because a tab was closed.

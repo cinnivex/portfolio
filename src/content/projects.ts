@@ -100,6 +100,18 @@ export const projects: Project[] = [
     thumbnail: "/projects/tasksbar/cover.png",
     featured: true,
   },
+  {
+    slug: "relay",
+    title: "Relay: texting from my Android phone, natively on a Mac",
+    summary: "A Mac app for Google Messages with notification replies and one-click codes.",
+    problem:
+      "On a Mac, Android texting lives in a browser tab. Notifications were bare, replies meant hunting for the window, and texts slipped through.",
+    result: "I reply, react, and copy login codes straight from notifications",
+    categories: ["Apps"],
+    tools: ["Claude Code", "Swift", "SwiftUI", "WebKit", "JavaScript"],
+    thumbnail: "/projects/relay/cover.png",
+    featured: true,
+  },
 ];
 
 export const featured = projects.filter((p) => p.featured);
