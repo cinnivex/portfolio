@@ -1,0 +1,28 @@
+## The problem
+
+MBA classes produce hours of spoken content every week: lectures, case discussions, guest speakers. Most of it evaporates. My notes were never complete, the recordings sat unplayed in an app, and by finals I couldn't find what a professor actually said back in week 4.
+
+## The workflow
+
+Every class day, an AI agent (Instinct) runs the whole pipeline on a schedule. I don't do any of it by hand.
+
+1. **Check for new recordings.** It looks through my Google Recorder library for anything new since the last run.
+2. **Figure out which course it belongs to.** Each recording is matched to the right class.
+3. **Pull the transcript.** It grabs the full transcript with timestamps.
+4. **File it in two places.** The transcript goes into that course's NotebookLM notebook, where Google's AI can answer questions across every lecture of the semester. It also lands in my Obsidian notes as Markdown, synced through Dropbox.
+5. **Add the week's materials.** On Thursdays, it also pulls that week's slides and readings from Canvas into the same notebooks.
+6. **Tell me only when it matters.** I get a ping when something new lands, and nothing otherwise.
+
+## Technical highlights
+
+- **An agent instead of a script.** Instinct runs on a schedule and works across five apps that were never built to talk to each other: Google Recorder, NotebookLM, Canvas, Obsidian, and Dropbox.
+- **No duplicates.** Before uploading, it checks what's already in each notebook, so a rerun never files the same lecture twice.
+- **Consistent names.** Every file follows the same naming pattern, so a semester of lectures stays sorted and easy to scan.
+- **It checks its own work.** After each upload, it confirms the file actually arrived before reporting success.
+- **Quiet by default.** It only interrupts me when there's something new to look at.
+
+## What it's worth
+
+Every lecture becomes searchable within hours of class. Instead of re-listening to a recording, I ask NotebookLM something like "what did the professor say about conjoint analysis?" and get an answer that cites the lecture it came from.
+
+It turned recordings I never played back into a study system I actually use, and it keeps running whether I think about it or not.

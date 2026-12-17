@@ -76,6 +76,18 @@ export const projects: Project[] = [
     ],
     featured: true,
   },
+  {
+    slug: "class-recordings",
+    title: "Turning class recordings into a study system",
+    summary: "An AI agent files every lecture into searchable notebooks, with no manual steps.",
+    problem:
+      "Hours of lectures and case discussions every week, and almost none of it was findable by finals. My recordings sat unplayed and my notes had gaps.",
+    result: "Every lecture is searchable in NotebookLM and Obsidian within hours of class",
+    categories: ["Automation", "Agents & Skills"],
+    tools: ["Instinct", "Google Recorder", "NotebookLM", "Canvas", "Obsidian", "Dropbox"],
+    thumbnail: "/projects/class-recordings/cover.png",
+    featured: true,
+  },
 ];
 
 export const featured = projects.filter((p) => p.featured);
